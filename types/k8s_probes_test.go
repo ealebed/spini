@@ -10,9 +10,9 @@ import (
 func TestGetIntOrDefault(t *testing.T) {
 	tests := []struct {
 		name         string
-		value        int
-		defaultValue int
-		expected     int
+		value        int32
+		defaultValue int32
+		expected     int32
 	}{
 		{
 			name:         "positive value returns value",
@@ -120,7 +120,7 @@ func TestNewLivenessProbe(t *testing.T) {
 				if probe.ProbeHandler.HTTPGet.Path != "/healthz" {
 					t.Errorf("Expected path /healthz, got %s", probe.ProbeHandler.HTTPGet.Path)
 				}
-				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt(9090) {
+				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt32(9090) {
 					t.Errorf("Expected port 9090, got %v", probe.ProbeHandler.HTTPGet.Port)
 				}
 				if probe.InitialDelaySeconds != 15 {
@@ -149,7 +149,7 @@ func TestNewLivenessProbe(t *testing.T) {
 				if probe.ProbeHandler.HTTPGet.Path != probePathHealth {
 					t.Errorf("Expected default path %s, got %s", probePathHealth, probe.ProbeHandler.HTTPGet.Path)
 				}
-				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt(8080) {
+				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt32(8080) {
 					t.Errorf("Expected default port 8080, got %v", probe.ProbeHandler.HTTPGet.Port)
 				}
 			},
@@ -308,7 +308,7 @@ func TestNewStartupProbe(t *testing.T) {
 				if probe.ProbeHandler.HTTPGet.Path != "/startup" {
 					t.Errorf("Expected path /startup, got %s", probe.ProbeHandler.HTTPGet.Path)
 				}
-				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt(9090) {
+				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt32(9090) {
 					t.Errorf("Expected port 9090, got %v", probe.ProbeHandler.HTTPGet.Port)
 				}
 			},
@@ -326,7 +326,7 @@ func TestNewStartupProbe(t *testing.T) {
 				if probe.ProbeHandler.HTTPGet.Path != probePathHealth {
 					t.Errorf("Expected default path %s, got %s", probePathHealth, probe.ProbeHandler.HTTPGet.Path)
 				}
-				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt(8080) {
+				if probe.ProbeHandler.HTTPGet.Port != intstr.FromInt32(8080) {
 					t.Errorf("Expected default port 8080, got %v", probe.ProbeHandler.HTTPGet.Port)
 				}
 			},
