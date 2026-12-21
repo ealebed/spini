@@ -42,7 +42,7 @@ func newLivenessProbe(tier *Datacenter) *apiv1.Probe { //nolint:dupl // similar 
 		}
 		probeHandler = apiv1.ProbeHandler{
 			HTTPGet: &apiv1.HTTPGetAction{
-				Port: intstr.FromInt(getIntOrDefault(tier.LivenessProbe.Port, 8080)),
+				Port: intstr.FromInt32(getIntOrDefault(tier.LivenessProbe.Port, 8080)),
 				Path: tier.LivenessProbe.Path,
 			},
 		}
@@ -78,7 +78,7 @@ func newReadinessProbe(tier *Datacenter) *apiv1.Probe {
 		}
 		probeHandler = apiv1.ProbeHandler{
 			HTTPGet: &apiv1.HTTPGetAction{
-				Port: intstr.FromInt(getIntOrDefault(tier.ReadinessProbe.Port, 8080)),
+				Port: intstr.FromInt32(getIntOrDefault(tier.ReadinessProbe.Port, 8080)),
 				Path: tier.ReadinessProbe.Path,
 			},
 		}
@@ -110,7 +110,7 @@ func newStartupProbe(tier *Datacenter) *apiv1.Probe { //nolint:dupl // similar s
 		}
 		probeHandler = apiv1.ProbeHandler{
 			HTTPGet: &apiv1.HTTPGetAction{
-				Port: intstr.FromInt(getIntOrDefault(tier.StartupProbe.Port, 8080)),
+				Port: intstr.FromInt32(getIntOrDefault(tier.StartupProbe.Port, 8080)),
 				Path: tier.StartupProbe.Path,
 			},
 		}
@@ -126,7 +126,7 @@ func newStartupProbe(tier *Datacenter) *apiv1.Probe { //nolint:dupl // similar s
 	}
 }
 
-func getIntOrDefault(value, defaultValue int) int {
+func getIntOrDefault(value, defaultValue int32) int32 {
 	if value > 0 {
 		return value
 	} else {

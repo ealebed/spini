@@ -117,7 +117,7 @@ type Probe struct {
 	Type             string `json:"type"`
 	Path             string `json:"path"`
 	Delay            int32  `json:"delay"`
-	Port             int    `json:"port"`
+	Port             int32  `json:"port"`
 	TimeoutSeconds   int32  `json:"timeoutSeconds"`
 	PeriodSeconds    int32  `json:"periodSeconds"`
 	SuccessThreshold int32  `json:"successThreshold"`
